@@ -1,0 +1,16 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Dependencies & build output
+node_modules/
+miniprogram_npm/
+
+# Local private configuration (never commit real domains or credentials)
+config/config.local.js
+project.private.config.json
+
+# Logs & editor artifacts
+*.log
+.vscode/
+.idea/

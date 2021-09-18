@@ -1,0 +1,6 @@
+<image src="../../images/download.png" mode="widthFix" class="cur"></image>
+<view class="container">
+  <image src="../../images/time1.png" mode="widthFix" style="width:100%"></image>
+  <image src="../../images/time2.png" mode="widthFix" style="width:100%"></image>
+  <image wx:if="{{calendarImageUrl}}" src="{{calendarImageUrl}}" style="width:100%" mode="widthFix"></image>
+</view>
