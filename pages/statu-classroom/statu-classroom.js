@@ -33,7 +33,7 @@ Page({
     postBuildingId: '24',
     startDate: config.semesterStartDate,
     currentWeek: 1,
-    notifucationText:
+    notificationText:
       '当学校教务处需要校园网访问时,第一个页面失效,请连上校园网访问第二个页面',
   },
 
@@ -45,7 +45,7 @@ Page({
         method: 'GET',
         success(res) {
           if (res.data) {
-            that.setData({ notifucationText: res.data });
+            that.setData({ notificationText: res.data });
           }
         },
       });

@@ -8,14 +8,15 @@ Page({
     week: 1,
     buildingId: '24',
     tagStyle: 'font-size: 20rpx;',
-    notifucationText: '该页面加载需要时间,若加载失败请更换网络重试',
+    notificationText: '该页面加载需要时间,若加载失败请更换网络重试',
     cookie: '',
   },
 
   onLoad: function (options) {
     const that = this;
-    const week = parseInt(options.week, 10) + 1;
-    const buildingId = options.buildingId;
+    const parsedWeek = parseInt(options.week, 10);
+    const week = isNaN(parsedWeek) ? 1 : parsedWeek + 1;
+    const buildingId = options.buildingId || '24';
     this.setData({
       week: week,
       buildingId: buildingId,
@@ -27,7 +28,7 @@ Page({
         method: 'GET',
         success(res) {
           if (res.data) {
-            that.setData({ notifucationText: res.data });
+            that.setData({ notificationText: res.data });
           }
         },
       });
@@ -62,7 +63,13 @@ Page({
           success(res) {
             that.setData({ html: res.data });
           },
+          fail() {
+            wx.showToast({ title: '教务系统连接失败，请检查校园网', icon: 'none' });
+          },
         });
+      },
+      fail() {
+        wx.showToast({ title: '网络请求失败，请稍后重试', icon: 'none' });
       },
     });
   },

@@ -1,4 +1,4 @@
-<wux-notice-bar mode = "closable">{{notifucationText}}</wux-notice-bar>
+<wux-notice-bar mode="closable">{{notificationText}}</wux-notice-bar>
 <view class="top-time flex align-center">
             <image src="/images/ic_application_search_time.png"></image>查询周次:第{{week}}周</view>
 <mp-html container-style="{{tagStyle}}" content="{{preHtml}}" />

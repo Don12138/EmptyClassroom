@@ -42,6 +42,8 @@ Page({
               },
               showEmpty: 1,
             });
+          } else {
+            that.setData({ showEmpty: 0 });
           }
           that.setData({ classroomList: res.data });
         } else {
@@ -52,6 +54,14 @@ Page({
         wx.showToast({ title: '请检查你的网络连接', icon: 'none' });
         that.hideLoading();
       });
+  },
+
+  apply: function (e) {
+    const dataset = e.currentTarget.dataset;
+    wx.showToast({
+      title: dataset.tbname + ' ' + dataset.crname + ' 当前空闲',
+      icon: 'none',
+    });
   },
 
   showLoading: function () {

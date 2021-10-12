@@ -1,7 +1,7 @@
-<wux-notice-bar loop leading="3500" trailing="2500" speed="20" mode = "closable">{{notifucationText}}</wux-notice-bar>
+<wux-notice-bar loop leading="3500" trailing="2500" speed="20" mode="closable">{{notificationText}}</wux-notice-bar>
 
 <!-- <mp-html container-style="{{tagStyle}}" content="{{preHtml}}" /> -->
-<view clss="container2">
+<view class="container2">
     <view class="picker-view">
         <picker class="cell" disabled>
             <view class="cell" style="padding-left:0rpx;">

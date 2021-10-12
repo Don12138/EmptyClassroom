@@ -9,11 +9,11 @@
         <text class="top-text" style="font-size:20rpx">{{selectDayStr}}/{{nodeName}}</text>
     </view>
     <view class="class-contanier">
-        <view class="classroom-item" wx:for="{{classroomList}}">
+        <view class="classroom-item" wx:for="{{classroomList}}" wx:key="teachingBuildingId">
             <view class="classroom-label" style="font-weight:bold">
      {{item.teachingBuildingName}}
     </view>
-            <view bindtap="apply" class="classroom flex " data-crid="{{room.classroomId}}" data-crname="{{room.classroomName}}" data-tbid="{{item.teachingBuildingId}}" data-tbname="{{item.teachingBuildingName}}" wx:for="{{item.classroomList}}" wx:for-item="room">
+            <view bindtap="apply" class="classroom flex " data-crid="{{room.classroomId}}" data-crname="{{room.classroomName}}" data-tbid="{{item.teachingBuildingId}}" data-tbname="{{item.teachingBuildingName}}" wx:for="{{item.classroomList}}" wx:for-item="room" wx:key="classroomId">
       {{room.classroomName}}
         <view class="classroom-status weight1 ">
                     <text class="status-empty">容量：{{room.seatNumber}} 人</text>

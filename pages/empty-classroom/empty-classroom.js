@@ -24,7 +24,7 @@ Page({
     tech_arr_4: [false, false, false, false],
     TechCount: 0,
     chooseTech: false,
-    notifucationText: '教务系统正常访问,目前该页面正常使用,数据准确',
+    notificationText: '教务系统正常访问,目前该页面正常使用,数据准确',
     teachingBuild_1: [
       { teachingBuildingName: '教十一楼', teachingBuildingId: '001' },
       { teachingBuildingName: '教九楼B座', teachingBuildingId: '002' },
@@ -107,7 +107,7 @@ Page({
         method: 'GET',
         success(res) {
           if (res.data) {
-            that.setData({ notifucationText: res.data });
+            that.setData({ notificationText: res.data });
           }
         },
       });
@@ -138,8 +138,9 @@ Page({
   },
 
   afterTapDate: function () {
+    const current = new Date();
     const today = new Date(
-      now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDate()
+      current.getFullYear() + '/' + (current.getMonth() + 1) + '/' + current.getDate()
     );
     const calendar = this.selectComponent('#calendar');
     const selected = calendar.calendar.getSelectedDates();
@@ -244,8 +245,9 @@ Page({
   tabSubmit: function () {
     const selectedDays = this.data.selected_days;
     const techArr = this.data.tech_arr;
+    const current = new Date();
     const today = new Date(
-      now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDate()
+      current.getFullYear() + '/' + (current.getMonth() + 1) + '/' + current.getDate()
     );
 
     let query = '';
@@ -346,14 +348,15 @@ Page({
   tap_check: function (e) {
     let selectedIds = '';
     let selectedNames = '';
-    const nodeArr = this.data.node_arr;
-    nodeArr[e.currentTarget.id] = !nodeArr[e.currentTarget.id];
+    const nodeArr = this.data.node_arr.slice();
+    const idx = parseInt(e.currentTarget.id, 10);
+    nodeArr[idx] = !nodeArr[idx];
 
     for (let i = 0; i < 5; i++) {
       if (nodeArr[i]) {
         if (selectedIds !== '') {
           selectedIds += ',';
-          cur_text += '、';
+          selectedNames += '、';
         }
         selectedIds += this.data.node_info[i].nodeId;
         selectedNames += this.data.node_info[i].nodeName;
@@ -368,21 +371,23 @@ Page({
 
   tap_check_1: function (e) {
     const offset = parseInt(e.currentTarget.dataset.status, 10);
-    const allSelected = this.data.tech_arr;
+    const allSelected = this.data.tech_arr.slice();
     let rowSelected;
     switch (offset) {
       case 0:
-        rowSelected = this.data.tech_arr_1;
+        rowSelected = this.data.tech_arr_1.slice();
         break;
       case 4:
-        rowSelected = this.data.tech_arr_2;
+        rowSelected = this.data.tech_arr_2.slice();
         break;
       case 8:
-        rowSelected = this.data.tech_arr_3;
+        rowSelected = this.data.tech_arr_3.slice();
         break;
       case 12:
-        rowSelected = this.data.tech_arr_4;
+        rowSelected = this.data.tech_arr_4.slice();
         break;
+      default:
+        return;
     }
 
     const idx = parseInt(e.currentTarget.id, 10);
@@ -435,13 +440,13 @@ Page({
       case 0:
         this.setData({ tech_arr_1: rowSelected });
         break;
-      case 5:
+      case 4:
         this.setData({ tech_arr_2: rowSelected });
         break;
-      case 9:
+      case 8:
         this.setData({ tech_arr_3: rowSelected });
         break;
-      case 13:
+      case 12:
         this.setData({ tech_arr_4: rowSelected });
         break;
     }
@@ -453,9 +458,9 @@ Page({
         false, false, false, false,
         false, false, false, false,
         false, false, false, false,
-        false, false, false, false, false,
+        false, false, false, false,
       ],
-      tech_arr_1: [false, false, false, false, false],
+      tech_arr_1: [false, false, false, false],
       tech_arr_2: [false, false, false, false],
       tech_arr_3: [false, false, false, false],
       tech_arr_4: [false, false, false, false],
