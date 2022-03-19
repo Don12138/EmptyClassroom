@@ -1,4 +1,5 @@
 const config = require('../../config/config.js');
+const mockData = require('../../mock/mockData.js');
 
 Page({
   data: {
@@ -21,6 +22,14 @@ Page({
       week: week,
       buildingId: buildingId,
     });
+
+    if (config.useMock) {
+      this.setData({
+        notificationText: mockData.getMockNotices().statusDetail,
+        html: mockData.buildMockStatusHtml(buildingId, week),
+      });
+      return;
+    }
 
     if (config.noticeEndpoints.statusDetail) {
       wx.request({

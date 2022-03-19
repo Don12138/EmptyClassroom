@@ -1,4 +1,5 @@
 const config = require('../../config/config.js');
+const mockData = require('../../mock/mockData.js');
 
 Page({
   data: {
@@ -39,7 +40,9 @@ Page({
 
   onLoad: function () {
     const that = this;
-    if (config.noticeEndpoints.statusQuery) {
+    if (config.useMock) {
+      this.setData({ notificationText: mockData.getMockNotices().statusQuery });
+    } else if (config.noticeEndpoints.statusQuery) {
       wx.request({
         url: config.noticeEndpoints.statusQuery,
         method: 'GET',

@@ -1,9 +1,13 @@
 /**
  * Example runtime configuration for EmptyClassroom Mini Program.
- * Copy values into `config/config.js` (or override locally) with your own backend endpoints.
+ * Copy values into `config/config.js` with your own backend endpoints.
+ * Set `useMock: false` when connecting to a live backend.
  * Do NOT commit real credentials, session cookies, or private server domains.
  */
 module.exports = {
+  // Set to true for standalone offline preview in WeChat DevTools
+  useMock: false,
+
   // Primary backend proxy API base URL for structured empty-classroom queries
   apiBaseUrl: 'https://your-api-domain.example.com/empty/',
 

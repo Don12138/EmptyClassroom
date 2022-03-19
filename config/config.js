@@ -1,8 +1,10 @@
 /**
  * Default sanitized runtime configuration.
- * Replace placeholder URLs with your deployed backend endpoints before production builds.
+ * Offline mock mode is enabled by default so the Mini Program can be previewed
+ * in WeChat DevTools without deploying a backend server.
  */
 module.exports = {
+  useMock: true,
   apiBaseUrl: '',
   noticeEndpoints: {
     emptyClassroom: '',

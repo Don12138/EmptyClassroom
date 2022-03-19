@@ -3,6 +3,7 @@ import selectable from '../../component/v2/plugins/selectable';
 import solarLunar from '../../component/v2/plugins/solarLunar/index';
 
 const config = require('../../config/config.js');
+const mockData = require('../../mock/mockData.js');
 
 plugin.use(solarLunar).use(selectable);
 
@@ -101,7 +102,9 @@ Page({
 
   onLoad: function () {
     const that = this;
-    if (config.noticeEndpoints.emptyClassroom) {
+    if (config.useMock) {
+      this.setData({ notificationText: mockData.getMockNotices().emptyClassroom });
+    } else if (config.noticeEndpoints.emptyClassroom) {
       wx.request({
         url: config.noticeEndpoints.emptyClassroom,
         method: 'GET',
